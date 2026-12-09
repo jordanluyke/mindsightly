@@ -1,0 +1,13 @@
+<svg viewBox="0 0 100 100" aria-hidden="true">
+  @switch (shape()) {
+    @case ('circle') {
+      <circle cx="50" cy="50" r="46" [attr.fill]="fill()" />
+    }
+    @case ('square') {
+      <rect x="4" y="4" width="92" height="92" [attr.fill]="fill()" />
+    }
+    @case ('triangle') {
+      <polygon points="50,4 96,96 4,96" [attr.fill]="fill()" />
+    }
+  }
+</svg>

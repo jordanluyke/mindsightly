@@ -1,0 +1,29 @@
+@if (session.phase() === 'intro') {
+  <main class="intro">
+    <h1>mindsightly</h1>
+    <p>
+      Press start, then put on a blindfold. A tone means a shape is on the screen: a triangle,
+      circle, or square, in red, blue, or yellow. The same one can come up twice.
+    </p>
+    <p>
+      Say what you sense, then press space to hear it. Press space again for the next one. Escape
+      ends the session.
+    </p>
+    <button type="button" class="btn btn-ready start" #startButton (click)="start()">Start</button>
+  </main>
+} @else {
+  <div class="trial">
+    <button
+      type="button"
+      class="stage"
+      #stage
+      (click)="advance()"
+      [attr.aria-label]="session.revealed() ? 'Next shape' : 'Hear the answer'"
+    >
+      @if (session.target(); as target) {
+        <app-stimulus [shape]="target.shape" [fill]="target.hex" />
+      }
+    </button>
+    <p class="answer" aria-live="polite">{{ session.answer() }}</p>
+  </div>
+}

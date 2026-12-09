@@ -1,0 +1,36 @@
+{
+  "name": "mindsightly",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "packageManager": "npm@11.20.0",
+  "scripts": {
+    "ng": "ng",
+    "dev": "ng serve",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --watch=false",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@angular/common": "22.3.2",
+    "@angular/compiler": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@angular/router": "22.3.2",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.0",
+    "@angular/cli": "22.3.0",
+    "@angular/compiler-cli": "22.3.2",
+    "jsdom": "^30.0.0",
+    "prettier": "3.10.2",
+    "sass": "1.108.2",
+    "typescript": "6.0.3",
+    "vitest": "^5.0.0"
+  }
+}
