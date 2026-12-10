@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+out="$root/public/voice"
+mkdir -p "$out"
+
+voice=${VOICE:-Samantha}
+phrases=(
+  "red triangle"
+  "red circle"
+  "red square"
+  "blue triangle"
+  "blue circle"
+  "blue square"
+  "yellow triangle"
+  "yellow circle"
+  "yellow square"
+)
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+for phrase in "${phrases[@]}"; do
+  file=${phrase// /-}.wav
+  say -v "$voice" -o "$tmp/clip.aiff" "$phrase"
+  afconvert -f WAVE -d LEI16@22050 "$tmp/clip.aiff" "$out/$file"
+done
