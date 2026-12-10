@@ -211,6 +211,10 @@ function playSilence(context: AudioContext): void {
 function clipUrl(phrase: string): string {
   const file = `voice/${phrase.replace(' ', '-')}.wav`;
   const href = document.querySelector('base')?.href;
-  if (!href) return `/${file}`;
-  return new URL(file, href).href;
+  const url = new URL(file, href || 'http://local/');
+  const build = document.documentElement.dataset['build'] ?? '';
+  // iOS keeps a cached copy, including a cached miss, until the URL changes.
+  if (/^\d{14}$/.test(build)) url.searchParams.set('b', build);
+  if (!href) return `/${file}${url.search}`;
+  return url.href;
 }

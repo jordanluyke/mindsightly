@@ -114,6 +114,7 @@ describe('WebSpeaker', () => {
     synth = new FakeSynth();
     fetches = [];
     FakeContext.latest = null;
+    delete document.documentElement.dataset['build'];
     restore = install({
       synth,
       AudioContext: undefined,
@@ -193,6 +194,16 @@ describe('WebSpeaker', () => {
       'yellow-square.wav',
       'yellow-triangle.wav',
     ]);
+  });
+
+  it('adds the build id to voice clips so iOS fetches the new files', async () => {
+    document.documentElement.dataset['build'] = '20261210080700';
+    useContext(synth, fetches);
+    speaker = new WebSpeaker();
+    speaker.prepare();
+    await settle();
+
+    expect(fetches.every((url) => url.includes('b=20261210080700'))).toBe(true);
   });
 
   it('resumes a suspended context before the answer', async () => {

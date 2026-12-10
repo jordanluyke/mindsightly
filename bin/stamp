@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+site="$root/dist/mindsightly/browser"
+page="$site/index.html"
+
+if [[ ! -f "$page" ]]; then
+  echo "Build did not produce $page." >&2
+  exit 1
+fi
+if ! grep -q '__BUILD_ID__' "$page"; then
+  echo "index.html is missing __BUILD_ID__." >&2
+  exit 1
+fi
+
+id=$(date -u +%Y%m%d%H%M%S)
+perl -pi -e "s/__BUILD_ID__/$id/g" "$page"
+printf '%s\n' "$id" > "$site/version.txt"

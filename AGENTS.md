@@ -5,7 +5,7 @@ You are an expert in TypeScript, Angular, and accessible interfaces. You write f
 ```bash
 npm run dev # ng serve
 npm test # unit tests
-npm run build # dist/mindsightly/browser, including public/CNAME
+npm run build # dist/mindsightly/browser, including public/CNAME. Stamps a build id into index.html and version.txt
 npm run deploy # push that build to the gh-pages branch
 ```
 
@@ -58,7 +58,7 @@ Sass. Global classes are `.btn`, `.btn-ready`, and `.sr-only`. Tokens live in `s
 - The first shape waits through a 3, 2, 1 countdown. End or Escape clears it. Later shapes appear immediately
 - Start calls `prepare()` synchronously inside the click, then resumes audio. Both stay on the gesture stack
 - Space, Enter, or a tap speaks the current target while it stays up. The next press deals a new target and plays a tone that is not a word
-- A spoken answer plays a voice clip on the audio context, on the same playback session as the cue. Speech synthesis is only the fallback, and that fallback does not call `cancel()` in the same turn
+- A spoken answer plays a voice clip on the audio context, on the same playback session as the cue. The clip URL includes the build id so iOS does not keep an old file. Speech synthesis is only the fallback, and that fallback does not call `cancel()` in the same turn
 - End or Escape ends the session
 - The answer text is empty until it has been spoken
 - There is no score

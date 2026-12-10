@@ -8,7 +8,7 @@
     "ng": "ng",
     "dev": "ng serve",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && bin/stamp",
     "deploy": "bin/deploy",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",
