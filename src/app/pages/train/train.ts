@@ -18,6 +18,7 @@ export class Train {
   private readonly view = inject(DOCUMENT).defaultView;
   private readonly stage = viewChild<ElementRef<HTMLButtonElement>>('stage');
   private readonly startButton = viewChild<ElementRef<HTMLButtonElement>>('startButton');
+  private readonly endButton = viewChild<ElementRef<HTMLButtonElement>>('endButton');
 
   constructor() {
     const view = this.view;
@@ -37,16 +38,22 @@ export class Train {
     this.session.advance();
   }
 
+  protected end(): void {
+    this.session.end();
+    this.view?.setTimeout(() => this.startButton()?.nativeElement.focus(), 0);
+  }
+
   protected onKey(event: KeyboardEvent): void {
     if (this.session.phase() !== 'trial' || event.repeat) return;
     if (event.key === 'Escape') {
       event.preventDefault();
-      this.session.end();
-      this.view?.setTimeout(() => this.startButton()?.nativeElement.focus(), 0);
+      this.end();
       return;
     }
     if (event.key !== ' ' && event.key !== 'Enter') return;
-    // preventDefault stops the focused button from also clicking, which would advance twice.
+    // Space and Enter on End activate that button. Anywhere else they deal the next step,
+    // and preventDefault stops a focused stage button from also clicking.
+    if (event.target === this.endButton()?.nativeElement) return;
     event.preventDefault();
     this.session.advance();
   }

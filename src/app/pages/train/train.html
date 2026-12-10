@@ -6,8 +6,8 @@
       circle, or square, in red, blue, or yellow. The same one can come up twice.
     </p>
     <p>
-      Say what you sense, then press space to hear it. Press space again for the next one. Escape
-      ends the session.
+      Say what you sense, then tap the screen or press space to hear it. Tap or press space again
+      for the next one. Tap End in the top corner, or press Escape, to finish.
     </p>
     <button type="button" class="btn btn-ready start" #startButton (click)="start()">Start</button>
   </main>
@@ -25,5 +25,6 @@
       }
     </button>
     <p class="answer" aria-live="polite">{{ session.answer() }}</p>
+    <button type="button" class="end" #endButton (click)="end()">End</button>
   </div>
 }

@@ -82,7 +82,7 @@ describe('TrainSession', () => {
     expect(session.revealed()).toBe(false);
     expect(session.answer()).toBe('');
     expect(session.target()).toEqual({ shape: 'triangle', color: 'red', hex: '#ff2b2b' });
-    expect(speaker.calls.filter((call) => call === 'cue')).toHaveLength(2);
+    expect(speaker.calls).toEqual(['prepare', 'resume', 'cancel', 'cue', 'speak', 'cancel', 'cue']);
   });
 
   it('deals a new target after the answer has been spoken', () => {

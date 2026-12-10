@@ -37,7 +37,9 @@ export class WebSpeaker implements Speaker {
   speak(text: string): void {
     const synth = globalThis.speechSynthesis;
     if (!synth) return;
-    synth.cancel();
+    // Safari drops speak() when cancel() runs in the same turn. Stop speech from
+    // the deal or end gesture, then speak on a later tap.
+    if (synth.paused) synth.resume();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-US';
     synth.speak(utterance);
@@ -81,6 +83,8 @@ export class WebSpeaker implements Speaker {
   private primeSpeech(): void {
     const synth = globalThis.speechSynthesis;
     if (!synth) return;
+    // Reading the list starts the iOS voice load before the first answer.
+    synth.getVoices();
     const utterance = new SpeechSynthesisUtterance(' ');
     utterance.volume = 0;
     synth.speak(utterance);
