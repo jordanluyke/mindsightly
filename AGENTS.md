@@ -55,6 +55,7 @@ Sass. Global classes are `.btn`, `.btn-ready`, and `.sr-only`. Tokens live in `s
 ## Session
 
 - The trial screen is black with one shape. Repeats are allowed
+- The first shape waits through a 3, 2, 1 countdown. End or Escape clears it. Later shapes appear immediately
 - Start calls `prepare()` synchronously inside the click, then resumes audio. Both stay on the gesture stack
 - Space, Enter, or a tap speaks the current target while it stays up. The next press deals a new target and plays a tone that is not a word
 - `speak()` does not call `cancel()` in the same turn. Safari drops the utterance when it does

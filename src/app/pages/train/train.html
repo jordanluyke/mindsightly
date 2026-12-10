@@ -2,8 +2,9 @@
   <main class="intro">
     <h1>mindsightly</h1>
     <p>
-      Press start, then put on a blindfold. A tone means a shape is on the screen: a triangle,
-      circle, or square, in red, blue, or yellow. The same one can come up twice.
+      Press start, then put on a blindfold during the countdown. A tone means a shape is on the
+      screen: a triangle, circle, or square, in red, blue, or yellow. The same one can come up
+      twice.
     </p>
     <p>
       Say what you sense, then tap the screen or press space to hear it. Tap or press space again
@@ -18,12 +19,25 @@
       class="stage"
       #stage
       (click)="advance()"
-      [attr.aria-label]="session.revealed() ? 'Next shape' : 'Hear the answer'"
+      [attr.aria-label]="
+        session.phase() === 'countdown'
+          ? 'Countdown'
+          : session.revealed()
+            ? 'Next shape'
+            : 'Hear the answer'
+      "
     >
-      @if (session.target(); as target) {
+      @if (session.phase() === 'countdown') {
+        <span class="count" aria-hidden="true">{{ session.countdown() }}</span>
+      } @else if (session.target(); as target) {
         <app-stimulus [shape]="target.shape" [fill]="target.hex" />
       }
     </button>
+    <p class="sr-only" aria-live="polite">
+      @if (session.phase() === 'countdown') {
+        {{ session.countdown() }}
+      }
+    </p>
     <p class="answer" aria-live="polite">{{ session.answer() }}</p>
     <button type="button" class="end" #endButton (click)="end()">End</button>
   </div>

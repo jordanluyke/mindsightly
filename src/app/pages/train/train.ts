@@ -44,12 +44,13 @@ export class Train {
   }
 
   protected onKey(event: KeyboardEvent): void {
-    if (this.session.phase() !== 'trial' || event.repeat) return;
+    if (this.session.phase() === 'intro' || event.repeat) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       this.end();
       return;
     }
+    if (this.session.phase() !== 'trial') return;
     if (event.key !== ' ' && event.key !== 'Enter') return;
     // Space and Enter on End activate that button. Anywhere else they deal the next step,
     // and preventDefault stops a focused stage button from also clicking.

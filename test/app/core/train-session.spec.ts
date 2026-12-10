@@ -49,24 +49,64 @@ describe('TrainSession', () => {
       ],
     });
     session = TestBed.inject(TrainSession);
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
     session.end();
+    vi.useRealTimers();
   });
 
-  it('deals a hidden target from the start gesture', () => {
+  function openTrial(): void {
     session.start();
-    expect(speaker.calls.slice(0, 4)).toEqual(['prepare', 'resume', 'cancel', 'cue']);
+    vi.advanceTimersByTime(3000);
+  }
+
+  it('counts down before the first shape', () => {
+    session.start();
+    expect(speaker.calls.slice(0, 3)).toEqual(['prepare', 'resume', 'cancel']);
+    expect(session.phase()).toBe('countdown');
+    expect(session.countdown()).toBe(3);
+    expect(session.target()).toBeNull();
     expect(speaker.spoken).toEqual([]);
+
+    vi.advanceTimersByTime(1000);
+    expect(session.countdown()).toBe(2);
+    expect(session.target()).toBeNull();
+
+    vi.advanceTimersByTime(1000);
+    expect(session.countdown()).toBe(1);
+
+    vi.advanceTimersByTime(1000);
     expect(session.phase()).toBe('trial');
+    expect(session.countdown()).toBeNull();
     expect(session.revealed()).toBe(false);
     expect(session.answer()).toBe('');
     expect(session.target()).toEqual({ shape: 'triangle', color: 'red', hex: '#ff2b2b' });
+    expect(speaker.calls).toEqual(['prepare', 'resume', 'cancel', 'cancel', 'cue']);
+  });
+
+  it('ignores advance during the countdown', () => {
+    session.start();
+    session.advance();
+    expect(session.phase()).toBe('countdown');
+    expect(session.countdown()).toBe(3);
+    expect(session.target()).toBeNull();
+  });
+
+  it('does not deal a shape after the countdown is ended', () => {
+    session.start();
+    vi.advanceTimersByTime(1000);
+    session.end();
+    vi.advanceTimersByTime(5000);
+    expect(session.phase()).toBe('intro');
+    expect(session.countdown()).toBeNull();
+    expect(session.target()).toBeNull();
+    expect(speaker.calls.filter((call) => call === 'cue')).toEqual([]);
   });
 
   it('speaks the current target and leaves it up', () => {
-    session.start();
+    openTrial();
     session.advance();
     expect(session.revealed()).toBe(true);
     expect(session.answer()).toBe('red triangle');
@@ -76,18 +116,27 @@ describe('TrainSession', () => {
   });
 
   it('can deal the same target again', () => {
-    session.start();
+    openTrial();
     session.advance();
     session.advance();
     expect(session.revealed()).toBe(false);
     expect(session.answer()).toBe('');
     expect(session.target()).toEqual({ shape: 'triangle', color: 'red', hex: '#ff2b2b' });
-    expect(speaker.calls).toEqual(['prepare', 'resume', 'cancel', 'cue', 'speak', 'cancel', 'cue']);
+    expect(speaker.calls).toEqual([
+      'prepare',
+      'resume',
+      'cancel',
+      'cancel',
+      'cue',
+      'speak',
+      'cancel',
+      'cue',
+    ]);
   });
 
   it('deals a new target after the answer has been spoken', () => {
     values = [0, 0, 0.9, 0.9];
-    session.start();
+    openTrial();
     session.advance();
     session.advance();
     expect(session.revealed()).toBe(false);
@@ -102,7 +151,7 @@ describe('TrainSession', () => {
   });
 
   it('returns to the intro and stops speech', () => {
-    session.start();
+    openTrial();
     session.advance();
     session.end();
     expect(session.phase()).toBe('intro');
