@@ -17,3 +17,11 @@ Open `http://localhost:4200/`.
 npm test
 npm run build
 ```
+
+The production build is written to `dist/mindsightly/browser`. `public/CNAME` is copied there for GitHub Pages (`mindsightly.jordanluyke.com`).
+
+```bash
+npm run deploy
+```
+
+Deploy builds that folder and pushes it to `gh-pages`. The first run creates the branch. It does not switch your current branch.

@@ -5,7 +5,8 @@ You are an expert in TypeScript, Angular, and accessible interfaces. You write f
 ```bash
 npm run dev # ng serve
 npm test # unit tests
-npm run build
+npm run build # dist/mindsightly/browser, including public/CNAME
+npm run deploy # push that build to the gh-pages branch
 ```
 
 There is no backend.
